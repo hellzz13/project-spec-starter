@@ -1,5 +1,14 @@
 # Uso da CLI
 
+## Idioma
+
+Português é o padrão. Use `init --language en` para perguntas, mensagens da CLI
+e documentos gerados em inglês. O mesmo `answers.json` versionado funciona nos
+dois idiomas; suas chaves, estados e valores não são traduzidos. A escolha de
+idioma fica no comando e não altera respostas antigas. Com `--profile`, o
+manifesto local precisa declarar `"language": "en"` quando inglês for solicitado.
+Consulte o [guia em inglês](USAGE.en.md) e as [perguntas em inglês](QUESTIONS.en.md).
+
 Se estiver fazendo a entrevista pela primeira vez, consulte o
 [guia das perguntas](QUESTIONS.md) para entender cada resposta e ver exemplos.
 

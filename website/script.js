@@ -8,6 +8,7 @@ const documentationTabs = document.querySelectorAll(
 const documentationClosers = document.querySelectorAll("[data-doc-close]");
 const documentationBody = document.querySelector(".drawer-body");
 const copyButtons = document.querySelectorAll("[data-copy]");
+const isEnglish = document.documentElement?.lang === "en";
 const hasDocumentationDialog = documentationDialog !== null;
 
 if (hasDocumentationDialog) {
@@ -57,12 +58,14 @@ for (const copyButton of copyButtons) {
 
     try {
       await navigator.clipboard.writeText(commands);
-      copyButton.textContent = "Copiado!";
+      copyButton.textContent = isEnglish ? "Copied!" : "Copiado!";
       window.setTimeout(() => {
-        copyButton.textContent = "Copiar";
+        copyButton.textContent = isEnglish ? "Copy" : "Copiar";
       }, 2200);
     } catch {
-      copyButton.textContent = "Selecione o texto";
+      copyButton.textContent = isEnglish
+        ? "Select the text"
+        : "Selecione o texto";
     }
   });
 }

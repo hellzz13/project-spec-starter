@@ -98,6 +98,14 @@ Quando o projeto usar Node.js, a CLI sugere uma versão LTS suportada, permite
 alterá-la e gera `.nvmrc`. O arquivo de versão, engines, CI e documentação devem
 representar versões compatíveis.
 
+### `BR-015` — Idioma explícito e compatível
+
+Português é o padrão quando o idioma não é informado. Inglês exige seleção
+explícita e usa prompts, mensagens e recursos documentais próprios. IDs, estados
+e valores do schema de respostas não mudam de idioma. Um perfil local selecionado
+deve declarar o mesmo idioma solicitado para evitar geração mista. Documentos
+editados após o bootstrap não são traduzidos ou sobrescritos automaticamente.
+
 ## Erros observáveis
 
 | Código                               | Situação                          | Recuperação                                   |

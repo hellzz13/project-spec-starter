@@ -11,6 +11,7 @@ import {
   type InterviewAnswer,
   type QuestionPrompter,
 } from "../../ports/question-prompter.ts";
+import { Languages, type Language } from "../../domain/language.ts";
 
 export const PromptAdapterErrorCodes = {
   INTERVIEW_CANCELLED: "INTERVIEW_CANCELLED",
@@ -101,10 +102,64 @@ const DecisionLabels: Record<AllowedQuestionDecisionState, string> = {
   "not-applicable": "Não se aplica",
 };
 
+const EnglishDecisionLabels: Record<AllowedQuestionDecisionState, string> = {
+  pending: "Decide later",
+  "not-applicable": "Not applicable",
+};
+
+interface PromptLabels {
+  readonly answerNow: string;
+  readonly responseSuffix: string;
+  readonly requiredAnswer: string;
+  readonly other: string;
+  readonly customValues: string;
+  readonly requiredCustomValue: string;
+  readonly countSuffix: string;
+  readonly invalidDecision: (id: string) => string;
+  readonly invalidType: (id: string) => string;
+  readonly minimumCount: (count: number) => string;
+  readonly decisionLabels: Record<AllowedQuestionDecisionState, string>;
+}
+
+const PromptLabelsByLanguage: Record<Language, PromptLabels> = {
+  [Languages.PORTUGUESE]: {
+    answerNow: "Responder agora",
+    responseSuffix: "como deseja responder?",
+    requiredAnswer: "Informe uma resposta antes de continuar.",
+    other: "Outro",
+    customValues: "Informe os outros valores separados por vírgula.",
+    requiredCustomValue: "Informe ao menos um valor personalizado.",
+    countSuffix: "quantos itens deseja cadastrar?",
+    invalidDecision: (id) =>
+      `A pergunta "${id}" recebeu uma decisão não permitida.`,
+    invalidType: (id) =>
+      `A pergunta "${id}" tem um tipo incompatível com seu adaptador.`,
+    minimumCount: (count) =>
+      `Informe um número inteiro igual ou maior que ${count}.`,
+    decisionLabels: DecisionLabels,
+  },
+  [Languages.ENGLISH]: {
+    answerNow: "Answer now",
+    responseSuffix: "how would you like to answer?",
+    requiredAnswer: "Enter an answer before continuing.",
+    other: "Other",
+    customValues: "Enter other values separated by commas.",
+    requiredCustomValue: "Enter at least one custom value.",
+    countSuffix: "how many items would you like to add?",
+    invalidDecision: (id) => `Question "${id}" received a disallowed decision.`,
+    invalidType: (id) =>
+      `Question "${id}" has an unsupported type for this adapter.`,
+    minimumCount: (count) =>
+      `Enter an integer greater than or equal to ${count}.`,
+    decisionLabels: EnglishDecisionLabels,
+  },
+};
+
 type HandlerOptions = {
   readonly answers: Readonly<Record<string, unknown>>;
   readonly question: Question;
   readonly prompts: InquirerPromptFunctions;
+  readonly labels: PromptLabels;
 };
 
 type QuestionHandler = (options: HandlerOptions) => Promise<InterviewAnswer>;
@@ -119,9 +174,14 @@ const QuestionHandlers = {
 
 export class InquirerQuestionPrompter implements QuestionPrompter {
   private readonly prompts: InquirerPromptFunctions;
+  private readonly language: Language;
 
-  constructor(prompts: InquirerPromptFunctions = DefaultInquirerPrompts) {
+  constructor(
+    prompts: InquirerPromptFunctions = DefaultInquirerPrompts,
+    language: Language = Languages.PORTUGUESE,
+  ) {
     this.prompts = prompts;
+    this.language = language;
   }
 
   async askQuestion(options: {
@@ -135,6 +195,7 @@ export class InquirerQuestionPrompter implements QuestionPrompter {
         answers: options.answers,
         question: options.question,
         prompts: this.prompts,
+        labels: PromptLabelsByLanguage[this.language],
       });
     } catch (error) {
       const isPromptCancellation =
@@ -147,7 +208,10 @@ export class InquirerQuestionPrompter implements QuestionPrompter {
       throw new PromptAdapterError({
         code: PromptAdapterErrorCodes.INTERVIEW_CANCELLED,
         questionId: options.question.id,
-        message: `Entrevista cancelada na pergunta "${options.question.id}".`,
+        message:
+          this.language === Languages.ENGLISH
+            ? `Interview cancelled at question "${options.question.id}".`
+            : `Entrevista cancelada na pergunta "${options.question.id}".`,
       });
     }
   }
@@ -157,7 +221,7 @@ function askTextQuestion(options: HandlerOptions): Promise<InterviewAnswer> {
   const questionIsNotText = options.question.type !== QuestionTypes.TEXT;
 
   if (questionIsNotText) {
-    throw createInvalidQuestionTypeError(options.question);
+    throw createInvalidQuestionTypeError(options.question, options.labels);
   }
 
   const question = options.question;
@@ -169,6 +233,7 @@ function askTextQuestion(options: HandlerOptions): Promise<InterviewAnswer> {
       answers: options.answers,
       question,
       prompts: options.prompts,
+      labels: options.labels,
     });
   }
 
@@ -176,6 +241,7 @@ function askTextQuestion(options: HandlerOptions): Promise<InterviewAnswer> {
     answers: options.answers,
     question,
     prompts: options.prompts,
+    labels: options.labels,
   });
 }
 
@@ -186,17 +252,18 @@ async function askTextOrDecision(options: {
     { readonly type: typeof QuestionTypes.TEXT }
   >;
   readonly prompts: InquirerPromptFunctions;
+  readonly labels: PromptLabels;
 }): Promise<InterviewAnswer> {
-  const { question, prompts } = options;
+  const { question, prompts, labels } = options;
   const allowedDecisionStates = question.allowedDecisionStates ?? [];
   const decisionChoices = allowedDecisionStates.map((state) => ({
-    name: DecisionLabels[state],
+    name: labels.decisionLabels[state],
     value: state,
   }));
   const selectedResponse = await prompts.select({
-    message: `${question.prompt} — como deseja responder?`,
+    message: `${question.prompt} — ${labels.responseSuffix}`,
     choices: [
-      { name: "Responder agora", value: PromptChoiceValues.ANSWER_NOW },
+      { name: labels.answerNow, value: PromptChoiceValues.ANSWER_NOW },
       ...decisionChoices,
     ],
   });
@@ -204,7 +271,12 @@ async function askTextOrDecision(options: {
     selectedResponse === PromptChoiceValues.ANSWER_NOW;
 
   if (userChoseToAnswerNow) {
-    return askTextAnswer({ answers: options.answers, question, prompts });
+    return askTextAnswer({
+      answers: options.answers,
+      question,
+      prompts,
+      labels,
+    });
   }
 
   const selectedDecisionState = allowedDecisionStates.find(
@@ -216,7 +288,7 @@ async function askTextOrDecision(options: {
     throw new PromptAdapterError({
       code: PromptAdapterErrorCodes.INVALID_QUESTION_RESPONSE,
       questionId: question.id,
-      message: `A pergunta "${question.id}" recebeu uma decisão não permitida.`,
+      message: labels.invalidDecision(question.id),
     });
   }
 
@@ -233,6 +305,7 @@ async function askTextAnswer(options: {
     { readonly type: typeof QuestionTypes.TEXT }
   >;
   readonly prompts: InquirerPromptFunctions;
+  readonly labels: PromptLabels;
 }): Promise<InterviewAnswer> {
   const { question, prompts } = options;
   const currentValue = readTargetValue(options.answers, question.target);
@@ -248,7 +321,7 @@ async function askTextAnswer(options: {
       const answerIsNonEmpty = value.trim().length > 0;
       const answerIsValid = !question.required || answerIsNonEmpty;
 
-      return answerIsValid || "Informe uma resposta antes de continuar.";
+      return answerIsValid || options.labels.requiredAnswer;
     },
   });
 
@@ -286,7 +359,7 @@ async function askSelectQuestion(
   const questionIsNotSelect = options.question.type !== QuestionTypes.SELECT;
 
   if (questionIsNotSelect) {
-    throw createInvalidQuestionTypeError(options.question);
+    throw createInvalidQuestionTypeError(options.question, options.labels);
   }
 
   const question = options.question;
@@ -305,7 +378,7 @@ async function askMultiSelectQuestion(
     options.question.type !== QuestionTypes.MULTI_SELECT;
 
   if (questionIsNotMultiSelect) {
-    throw createInvalidQuestionTypeError(options.question);
+    throw createInvalidQuestionTypeError(options.question, options.labels);
   }
 
   const question = options.question;
@@ -316,7 +389,7 @@ async function askMultiSelectQuestion(
   const choices = question.options.map(toPromptChoice);
   const customValueExists = customValue !== undefined;
   const choicesWithCustomValue = customValueExists
-    ? [...choices, { name: "Outro", value: customValue }]
+    ? [...choices, { name: options.labels.other, value: customValue }]
     : choices;
   const selectedValues = await options.prompts.checkbox({
     message: question.prompt,
@@ -341,16 +414,14 @@ async function askMultiSelectQuestion(
   const customValuesAreRequired =
     question.required && declaredValues.length === 0;
   const customInput = await options.prompts.input({
-    message: "Informe os outros valores separados por vírgula.",
+    message: options.labels.customValues,
     required: customValuesAreRequired,
     validate: (value) => {
       const customValues = parseCustomValues(value);
       const hasRequiredCustomValue =
         !customValuesAreRequired || customValues.length > 0;
 
-      return (
-        hasRequiredCustomValue || "Informe ao menos um valor personalizado."
-      );
+      return hasRequiredCustomValue || options.labels.requiredCustomValue;
     },
   });
   const customValues = parseCustomValues(customInput);
@@ -367,7 +438,7 @@ async function askBooleanQuestion(
   const questionIsNotBoolean = options.question.type !== QuestionTypes.BOOLEAN;
 
   if (questionIsNotBoolean) {
-    throw createInvalidQuestionTypeError(options.question);
+    throw createInvalidQuestionTypeError(options.question, options.labels);
   }
 
   const question = options.question;
@@ -383,14 +454,14 @@ async function askRepeatableGroupQuestion(
     options.question.type !== QuestionTypes.REPEATABLE_GROUP;
 
   if (questionIsNotRepeatableGroup) {
-    throw createInvalidQuestionTypeError(options.question);
+    throw createInvalidQuestionTypeError(options.question, options.labels);
   }
 
   const question = options.question;
   const requiredGroupNeedsAtLeastOneItem = question.required;
   const minimumCount = requiredGroupNeedsAtLeastOneItem ? 1 : 0;
   const count = await options.prompts.number({
-    message: `${question.prompt} — quantos itens deseja cadastrar?`,
+    message: `${question.prompt} — ${options.labels.countSuffix}`,
     min: minimumCount,
     required: question.required,
     validate: (value) => {
@@ -399,10 +470,7 @@ async function askRepeatableGroupQuestion(
       const countMeetsMinimum = !countIsDefined || value >= minimumCount;
       const countIsValid = countIsInteger && countMeetsMinimum;
 
-      return (
-        countIsValid ||
-        `Informe um número inteiro igual ou maior que ${minimumCount}.`
-      );
+      return countIsValid || options.labels.minimumCount(minimumCount);
     },
   });
   const resolvedCount = count ?? 0;
@@ -441,10 +509,11 @@ function uniqueValues(values: readonly string[]): string[] {
 
 function createInvalidQuestionTypeError(
   question: Question,
+  labels: PromptLabels,
 ): PromptAdapterError {
   return new PromptAdapterError({
     code: PromptAdapterErrorCodes.INVALID_QUESTION_TYPE,
     questionId: question.id,
-    message: `A pergunta "${question.id}" tem um tipo incompatível com seu adaptador.`,
+    message: labels.invalidType(question.id),
   });
 }

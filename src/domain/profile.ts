@@ -1,4 +1,5 @@
 export const PROFILE_SCHEMA_VERSION = 1 as const;
+import type { Language } from "./language.ts";
 
 export const ProfileConditionOperators = {
   EQUALS: "equals",
@@ -46,6 +47,7 @@ export interface Profile {
   readonly schemaVersion: typeof PROFILE_SCHEMA_VERSION;
   readonly id: string;
   readonly version: number;
+  readonly language?: Language;
   readonly defaults: Readonly<Record<string, unknown>>;
   readonly customizable: readonly string[];
   readonly engineeringStandards: Readonly<

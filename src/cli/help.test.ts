@@ -24,6 +24,7 @@ describe("formatHelp", () => {
         --answers FILE Read versioned answers from a JSON file
         --profile FILE Use a local profile manifest
         --overrides DIR Use local profile resources before selected and default ones
+        --language CODE Select interface and generated document language: pt-BR or en
         --yes          Generate without prompts when --answers is provided"
     `);
   });

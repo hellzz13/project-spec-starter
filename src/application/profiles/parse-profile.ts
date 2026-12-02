@@ -4,6 +4,7 @@ import {
   type ProfileDocument,
   type ProfileEngineeringStandard,
 } from "../../domain/profile.ts";
+import { isLanguage } from "../../domain/language.ts";
 import { ProfileError, ProfileErrorCodes } from "./profile-error.ts";
 import { parseProfileCondition } from "./parse-profile-condition.ts";
 
@@ -44,6 +45,14 @@ export function parseProfile(input: unknown): Profile {
     (settingPath, index) =>
       requireNonEmptyString(settingPath, `customizable[${index}]`),
   );
+  const languageIsPresent = Object.hasOwn(profile, "language");
+  const language = profile.language;
+  const languageIsInvalid = languageIsPresent && !isLanguage(language);
+
+  if (languageIsInvalid) {
+    invalid("language", 'Expected "pt-BR" or "en".');
+  }
+  const parsedLanguage = isLanguage(language) ? { language } : {};
 
   assertUnique(questionModules, "questionModules");
   assertUnique(customizable, "customizable");
@@ -60,6 +69,7 @@ export function parseProfile(input: unknown): Profile {
     schemaVersion: PROFILE_SCHEMA_VERSION,
     id: requireNonEmptyString(profile.id, "id"),
     version: requirePositiveInteger(profile.version, "version"),
+    ...parsedLanguage,
     defaults: requireRecord(profile.defaults, "defaults"),
     customizable,
     engineeringStandards: parseEngineeringStandards(

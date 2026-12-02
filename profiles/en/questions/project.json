@@ -1,0 +1,257 @@
+{
+  "schemaVersion": 1,
+  "id": "project",
+  "version": 1,
+  "questions": [
+    {
+      "type": "text",
+      "id": "project-name",
+      "target": "project.name",
+      "prompt": "What is the project name?",
+      "required": true
+    },
+    {
+      "type": "text",
+      "id": "project-summary",
+      "target": "project.summary",
+      "prompt": "How would you summarize the initial goal?",
+      "required": true,
+      "allowedDecisionStates": ["pending"]
+    },
+    {
+      "type": "select",
+      "id": "project-organization",
+      "target": "project.organization.kind",
+      "prompt": "How will the project be organized?",
+      "required": true,
+      "options": [
+        {
+          "value": "single-app",
+          "label": "Single application"
+        },
+        {
+          "value": "monorepo",
+          "label": "Monorepo"
+        }
+      ]
+    },
+    {
+      "type": "repeatable-group",
+      "id": "monorepo-units",
+      "target": "project.organization.units",
+      "prompt": "Which units belong to the monorepo?",
+      "required": true,
+      "condition": {
+        "operator": "equals",
+        "path": "project.organization.kind",
+        "value": "monorepo"
+      },
+      "questions": [
+        {
+          "type": "text",
+          "id": "unit-name",
+          "target": "name",
+          "prompt": "What is the unit name?",
+          "required": true
+        },
+        {
+          "type": "text",
+          "id": "unit-path",
+          "target": "path",
+          "prompt": "What is the unit path?",
+          "required": true,
+          "allowedDecisionStates": ["pending"]
+        },
+        {
+          "type": "select",
+          "id": "unit-nature",
+          "target": "nature.kind",
+          "prompt": "What type of unit is this?",
+          "required": true,
+          "options": [
+            {
+              "value": "frontend",
+              "label": "Frontend"
+            },
+            {
+              "value": "backend",
+              "label": "Backend"
+            },
+            {
+              "value": "full-stack",
+              "label": "Full-stack"
+            },
+            {
+              "value": "library",
+              "label": "Library"
+            },
+            {
+              "value": "cli",
+              "label": "CLI"
+            },
+            {
+              "value": "worker",
+              "label": "Worker"
+            },
+            {
+              "value": "infrastructure",
+              "label": "Infrastructure"
+            },
+            {
+              "value": "mobile",
+              "label": "Mobile"
+            },
+            {
+              "value": "custom",
+              "label": "Other"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "unit-custom-nature",
+          "target": "nature.description",
+          "prompt": "How would you describe this other unit type?",
+          "required": true,
+          "condition": {
+            "operator": "equals",
+            "path": "nature.kind",
+            "value": "custom"
+          }
+        },
+        {
+          "type": "multi-select",
+          "id": "unit-capabilities",
+          "target": "capabilities",
+          "prompt": "Which capabilities does this unit have?",
+          "required": true,
+          "allowCustomValues": true,
+          "options": [
+            {
+              "value": "web-ui",
+              "label": "Web interface"
+            },
+            {
+              "value": "http-api",
+              "label": "API HTTP"
+            },
+            {
+              "value": "scheduled-jobs",
+              "label": "Scheduled jobs"
+            },
+            {
+              "value": "package-distribution",
+              "label": "Package distribution"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "project-nature",
+      "target": "project.nature.kind",
+      "prompt": "What is the primary project type?",
+      "required": true,
+      "options": [
+        {
+          "value": "frontend",
+          "label": "Frontend"
+        },
+        {
+          "value": "backend",
+          "label": "Backend"
+        },
+        {
+          "value": "full-stack",
+          "label": "Full-stack"
+        },
+        {
+          "value": "library",
+          "label": "Library"
+        },
+        {
+          "value": "cli",
+          "label": "CLI"
+        },
+        {
+          "value": "worker",
+          "label": "Worker"
+        },
+        {
+          "value": "infrastructure",
+          "label": "Infrastructure"
+        },
+        {
+          "value": "mobile",
+          "label": "Mobile"
+        },
+        {
+          "value": "custom",
+          "label": "Other"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "project-custom-nature",
+      "target": "project.nature.description",
+      "prompt": "How would you describe this other project type?",
+      "required": true,
+      "condition": {
+        "operator": "equals",
+        "path": "project.nature.kind",
+        "value": "custom"
+      }
+    },
+    {
+      "type": "multi-select",
+      "id": "project-capabilities",
+      "target": "project.capabilities",
+      "prompt": "Which capabilities does the project initially need?",
+      "required": true,
+      "allowCustomValues": true,
+      "options": [
+        {
+          "value": "web-ui",
+          "label": "Web interface"
+        },
+        {
+          "value": "http-api",
+          "label": "API HTTP"
+        },
+        {
+          "value": "scheduled-jobs",
+          "label": "Scheduled jobs"
+        },
+        {
+          "value": "background-processing",
+          "label": "Background processing"
+        },
+        {
+          "value": "data-storage",
+          "label": "Data storage"
+        },
+        {
+          "value": "authentication",
+          "label": "Authentication"
+        },
+        {
+          "value": "infrastructure-as-code",
+          "label": "Infrastructure as code"
+        },
+        {
+          "value": "package-distribution",
+          "label": "Package distribution"
+        }
+      ]
+    },
+    {
+      "type": "boolean",
+      "id": "agent-support",
+      "target": "project.agentSupport",
+      "prompt": "Will the project use development agents?",
+      "required": true
+    }
+  ]
+}

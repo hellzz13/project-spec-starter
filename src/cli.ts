@@ -16,19 +16,23 @@ import { confirmGeneration } from "./adapters/prompts/confirm-generation.ts";
 import { readPackageVersion } from "./adapters/package/read-package-version.ts";
 
 const packageRootUrl = new URL("../", import.meta.url);
-const questionPrompter = new InquirerQuestionPrompter();
 const targetInspector = new FileSystemGenerationTargetInspector(process.cwd());
 const generationWriter = new FileSystemGenerationWriter(process.cwd());
 
 const exitCode = await runCli(process.argv.slice(2), {
-  confirmGeneration: (plan) =>
-    confirmGeneration({ count: plan.items.length, destination: process.cwd() }),
+  confirmGeneration: (plan, language) =>
+    confirmGeneration({
+      count: plan.items.length,
+      destination: process.cwd(),
+      language,
+    }),
   writeGeneration: (plan) => generationWriter.write(plan),
-  initialize: async ({ answersPath, profilePath, overridesPath }) => {
+  initialize: async ({ answersPath, profilePath, overridesPath, language }) => {
     const { manifestPath, reader } = await createProfileResourceSelection({
       packageRootUrl,
       profilePath,
       overridesPath,
+      language,
     });
     const hasAnswersPath = answersPath !== undefined;
     const initializedProject = hasAnswersPath
@@ -37,12 +41,14 @@ const exitCode = await runCli(process.argv.slice(2), {
           manifestPath,
           reader,
           renderer: tokenTemplateRenderer,
+          language,
         })
       : await initializeProject({
           manifestPath,
-          prompter: questionPrompter,
+          prompter: new InquirerQuestionPrompter(undefined, language),
           reader,
           renderer: tokenTemplateRenderer,
+          language,
         });
     const plan = await planProjectGeneration({
       documents: initializedProject.documents,

@@ -1,6 +1,6 @@
 # project-spec-starter
 
-[Site e guia rápido](https://hellzz13.github.io/project-spec-starter/) · [Pacote no npm](https://www.npmjs.com/package/project-spec-starter) · [Documentação completa](docs/USAGE.md)
+[Site e guia rápido](https://hellzz13.github.io/project-spec-starter/) · [English](docs/USAGE.en.md) · [Pacote no npm](https://www.npmjs.com/package/project-spec-starter) · [Documentação completa](docs/USAGE.md)
 
 [Entenda cada pergunta da entrevista](docs/QUESTIONS.md).
 

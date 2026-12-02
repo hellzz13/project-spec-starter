@@ -11,12 +11,14 @@ import { createDocumentModel } from "../documents/create-document-model.ts";
 import { renderProfileDocuments } from "../documents/render-profile-documents.ts";
 import { runInterview } from "../interview/run-interview.ts";
 import { loadProfile, type LoadedProfile } from "../profiles/load-profile.ts";
+import { Languages, type Language } from "../../domain/language.ts";
 
 export interface InitializeProjectOptions {
   readonly manifestPath: string;
   readonly reader: ProfileResourceReader;
   readonly prompter: QuestionPrompter;
   readonly renderer: TemplateRenderer;
+  readonly language?: Language;
 }
 
 export interface InitializedProject {
@@ -30,6 +32,7 @@ export async function initializeProject(
 ): Promise<InitializedProject> {
   const { manifestPath, reader, prompter, renderer } = options;
   const loadedProfile = await loadProfile({ manifestPath, reader });
+  assertProfileLanguage(loadedProfile, options.language);
   const answers = await runInterview({
     questionModules: loadedProfile.questionModules,
     defaults: loadedProfile.profile.defaults,
@@ -44,11 +47,30 @@ export async function initializeProjectFromAnswers(options: {
   readonly manifestPath: string;
   readonly reader: ProfileResourceReader;
   readonly renderer: TemplateRenderer;
+  readonly language?: Language;
 }): Promise<InitializedProject> {
   const { answers, manifestPath, reader, renderer } = options;
   const loadedProfile = await loadProfile({ manifestPath, reader });
+  assertProfileLanguage(loadedProfile, options.language);
 
   return renderInitializedProject({ answers, loadedProfile, renderer });
+}
+
+function assertProfileLanguage(
+  loadedProfile: LoadedProfile,
+  requestedLanguage: Language | undefined,
+): void {
+  const languageWasRequested = requestedLanguage !== undefined;
+  const profileLanguage =
+    loadedProfile.profile.language ?? Languages.PORTUGUESE;
+  const languageDoesNotMatch =
+    languageWasRequested && requestedLanguage !== profileLanguage;
+
+  if (languageDoesNotMatch) {
+    throw new Error(
+      `The selected profile uses ${profileLanguage}; the requested language is ${requestedLanguage}.`,
+    );
+  }
 }
 
 function renderInitializedProject(options: {
