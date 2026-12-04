@@ -58,7 +58,21 @@
 - [x] Preparar metadados, documentação de uso público e política de upgrades.
 - [x] Publicar a versão 1.0.0 no npm, mediante autorização.
 
-## Prioridade principal — Aplicação das convenções após o bootstrap
+## Próxima entrega — Tradução para inglês
+
+Entrega independente, priorizada antes dos demais itens pendentes. Português
+permanece disponível e é o padrão para configurações e respostas existentes.
+
+- [x] Traduzir a página e sua documentação em drawer para inglês, mantendo
+      português disponível e oferecendo seleção de idioma acessível.
+- [x] Oferecer specs e instruções geradas em inglês como opção explícita do
+      perfil, preservando português como padrão para respostas antigas.
+- [x] Manter chaves e estados do schema independentes do idioma; versionar
+      recursos alterados e testar os dois idiomas no pacote distribuível.
+- [x] Revisar perguntas da CLI e documentação de uso para que idioma de
+      interface e idioma dos documentos sejam decisões claras para o usuário.
+
+## Prioridade seguinte — Aplicação das convenções após o bootstrap
 
 **Causa observada:** no uso da CLI no portfólio hpndev, o bootstrap produziu a
 documentação inicial, mas isso não garantiu que as convenções de engenharia
@@ -105,7 +119,7 @@ lint, tipos, testes, build e `test:package`, inspecionar o tarball e gerar um
 projeto de exemplo. Revisar o diff desse exemplo pela matriz, incluindo um caso
 com exceção justificada e outro em que a convenção não se aplica.
 
-## Depois desta prioridade — Licença e autoria
+## Depois das prioridades acima — Licença e autoria
 
 - [ ] Revisar a licença MIT publicada na versão 1.0.0, a atribuição de autoria
       no `LICENSE` e a consistência entre repositório, pacote npm e site.
@@ -118,17 +132,6 @@ com exceção justificada e outro em que a convenção não se aplica.
       contribuições, sem presumir que a licença do código resolva esses casos.
 - [ ] Implementar a decisão aprovada em uma entrega própria, com revisão do
       pacote distribuível e comunicação clara de qualquer mudança de licença.
-
-## Depois da licença — Conteúdo em inglês
-
-- [ ] Traduzir a página e sua documentação em drawer para inglês, mantendo
-      português disponível e oferecendo seleção de idioma acessível.
-- [ ] Oferecer specs e instruções geradas em inglês como opção explícita do
-      perfil, preservando português como padrão para respostas antigas.
-- [ ] Manter chaves e estados do schema independentes do idioma; versionar
-      recursos alterados e testar os dois idiomas no pacote distribuível.
-- [ ] Revisar perguntas da CLI e documentação de uso para que idioma de
-      interface e idioma dos documentos sejam decisões claras para o usuário.
 
 ## Marco 7 — Geradores
 

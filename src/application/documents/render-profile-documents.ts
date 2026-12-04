@@ -67,7 +67,12 @@ export function renderProfileDocuments(options: {
       });
     }
 
-    const content = renderProjectTemplate({ model, renderer, template });
+    const content = renderProjectTemplate({
+      model,
+      renderer,
+      template,
+      language: loadedProfile.profile.language,
+    });
 
     return [{ id: document.id, output: document.output, content }];
   };

@@ -7,6 +7,21 @@ import { describe, expect, it } from "vitest";
 import { createProfileResourceSelection } from "./create-profile-resource-selection.ts";
 
 describe("createProfileResourceSelection", () => {
+  it("selects the English bundled profile only when requested", async () => {
+    const packageRootUrl = new URL("../../../", import.meta.url);
+    const selection = await createProfileResourceSelection({
+      packageRootUrl,
+      profilePath: undefined,
+      overridesPath: undefined,
+      language: "en",
+    });
+
+    expect(selection.manifestPath).toBe("profiles/en/profile.json");
+    await expect(
+      selection.reader.readText(selection.manifestPath),
+    ).resolves.toContain('"language": "en"');
+  });
+
   it("uses local overrides, then a selected profile, then bundled resources", async () => {
     const root = await mkdtemp(join(tmpdir(), "profile-selection-"));
     const packageRoot = join(root, "package");

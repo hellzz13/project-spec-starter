@@ -1,6 +1,6 @@
 # project-spec-starter
 
-[Site e guia rápido](https://hellzz13.github.io/project-spec-starter/) · [Pacote no npm](https://www.npmjs.com/package/project-spec-starter) · [Documentação completa](docs/USAGE.md)
+[Site e guia rápido](https://hellzz13.github.io/project-spec-starter/) · [English](docs/USAGE.en.md) · [Pacote no npm](https://www.npmjs.com/package/project-spec-starter) · [Documentação completa](docs/USAGE.md)
 
 [Entenda cada pergunta da entrevista](docs/QUESTIONS.md).
 
@@ -137,7 +137,8 @@ simultâneas no diretório durante a geração.
 
 ## Licença e participação
 
-Este repositório é mantido por [@hellzz13](https://github.com/hellzz13) e aceita
-contribuições. Veja [como contribuir](CONTRIBUTING.md) antes de abrir um PR. O
+Este repositório é mantido por [Hélio Palença Neto](https://hpndev.vercel.app/)
+([@hellzz13](https://github.com/hellzz13)) e aceita contribuições. Veja
+[como contribuir](CONTRIBUTING.md) antes de abrir um PR. O
 código e a documentação do repositório são distribuídos sob a
 [licença MIT](LICENSE); o histórico de commits e PRs registra quem contribuiu.

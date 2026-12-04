@@ -44,7 +44,10 @@ try {
     "dist/cli.js",
     "profiles/default/profile.json",
     "profiles/default/questions/project.json",
+    "profiles/en/profile.json",
+    "profiles/en/questions/project.json",
     "templates/project/PROJECT_TEMPLATE.md",
+    "templates/project/en/PROJECT_TEMPLATE.md",
     "README.md",
     "CHANGELOG.md",
     "LICENSE",
@@ -107,6 +110,66 @@ try {
 
   if (!previewListsProject) {
     throw new Error("O dry-run instalado não apresentou PROJECT.md.");
+  }
+
+  const englishRoot = join(temporaryRoot, "english-project");
+  await mkdir(englishRoot);
+  const englishAnswers = JSON.parse(await readFile(fixturePath, "utf8"));
+  englishAnswers.engineeringStandard = "recommended";
+  englishAnswers.runtime = { node: { enabled: true, version: "24" } };
+  await writeFile(
+    join(englishRoot, "answers.json"),
+    JSON.stringify(englishAnswers),
+  );
+  const englishPreview = run(
+    process.execPath,
+    [
+      installedCli,
+      "init",
+      "--language",
+      "en",
+      "--answers",
+      "answers.json",
+      "--dry-run",
+    ],
+    { cwd: englishRoot },
+  );
+  if (!englishPreview.includes("Generation plan")) {
+    throw new Error("The installed CLI did not show the English preview.");
+  }
+  run(
+    process.execPath,
+    [
+      installedCli,
+      "init",
+      "--language",
+      "en",
+      "--answers",
+      "answers.json",
+      "--yes",
+    ],
+    { cwd: englishRoot },
+  );
+  const englishProject = await readFile(
+    join(englishRoot, "PROJECT.md"),
+    "utf8",
+  );
+  if (
+    !englishProject.includes("## Initial context") ||
+    !englishProject.includes("Pending decision")
+  ) {
+    throw new Error(
+      "The installed package did not generate English documents.",
+    );
+  }
+  const englishEngineering = await readFile(
+    join(englishRoot, "docs/ENGINEERING.md"),
+    "utf8",
+  );
+  if (!englishEngineering.includes("# Engineering standards")) {
+    throw new Error(
+      "The installed package did not include English engineering guidance.",
+    );
   }
 
   const previewWroteProject = await access(

@@ -49,6 +49,27 @@ function createQuestion(question: Question): Question {
 }
 
 describe("InquirerQuestionPrompter", () => {
+  it("uses English response guidance with an English question module", async () => {
+    const input = vi.fn((config: InquirerInputConfig) => {
+      void config;
+      return Promise.resolve("Example");
+    });
+    const prompter = new InquirerQuestionPrompter(
+      createPrompts({ input }),
+      "en",
+    );
+    const question = createQuestion({
+      id: "project-name",
+      target: "project.name",
+      prompt: "What is the project name?",
+      required: true,
+      type: QuestionTypes.TEXT,
+    });
+    await prompter.askQuestion({ question, answers: {} });
+    expect(input.mock.calls[0]?.[0].validate?.(" ")).toBe(
+      "Enter an answer before continuing.",
+    );
+  });
   it("asks a required text question and validates a non-empty answer", async () => {
     const input = vi.fn((config: InquirerInputConfig) => {
       void config;

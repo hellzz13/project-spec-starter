@@ -4,6 +4,13 @@ Mudanças relevantes do projeto são registradas por versão. Schema de resposta
 perfil e módulos de perguntas mantêm versões próprias, independentes da versão
 da CLI.
 
+## Não publicado
+
+- `init --language en` seleciona entrevista, mensagens e documentos em inglês
+  pelo perfil `en` versionado; português permanece padrão e o schema de
+  respostas não muda. Site e guias passam a oferecer inglês com seleção de
+  idioma. Perfis locais precisam declarar o idioma solicitado.
+
 ## 1.0.0
 
 Primeira versão do bootstrap documental.

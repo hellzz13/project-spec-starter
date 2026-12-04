@@ -8,6 +8,15 @@ perguntas, personalização e comandos copiáveis. O conteúdo acompanha
 padrão. Uma mudança nas perguntas, opções ou comandos públicos exige revisão
 do conteúdo do drawer na mesma entrega.
 
+A direção de texto e interface fica em [`docs/DESIGN.md`](DESIGN.md). Exemplos
+visuais devem refletir as perguntas e saídas reais da CLI e evitar alegações de
+integração com IA que o produto ainda não oferece.
+
+A rota `/` apresenta português e `/en/` apresenta inglês. Ambas oferecem um
+link de idioma visível também em telas pequenas, com `lang` e `hreflang`
+apropriados. O drawer em inglês acompanha os recursos em `profiles/en/` e os
+guias `docs/USAGE.en.md` e `docs/QUESTIONS.en.md`.
+
 ## Prévia local
 
 Na raiz do repositório, execute:

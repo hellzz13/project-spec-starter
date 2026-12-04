@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f4ed" />
+    <meta
+      name="description"
+      content="Start a project with a short interview and generate clear, editable documentation for people and development agents."
+    />
+    <title>project-spec-starter — Start with clarity</title>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="alternate" hreflang="pt-BR" href="../index.html" />
+    <link rel="alternate" hreflang="en" href="./index.html" />
+    <script src="../script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="#home" aria-label="project-spec-starter, home">
+          <span class="brand-mark" aria-hidden="true"
+            ><span></span><span></span><span></span
+          ></span>
+          <span>project-spec-starter</span>
+        </a>
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <a href="#how-it-works">How it works</a>
+          <a href="#capabilities">Capabilities</a>
+          <button type="button" data-doc-open="quickstart">
+            Documentation
+          </button>
+        </nav>
+        <a
+          class="language-link"
+          href="../index.html"
+          lang="pt-BR"
+          hreflang="pt-BR"
+          aria-label="Switch to Portuguese"
+          >PT</a
+        >
+        <a
+          class="header-link"
+          href="https://github.com/hellzz13/project-spec-starter"
+          target="_blank"
+          rel="noopener noreferrer"
+          >View on GitHub</a
+        >
+      </div>
+    </header>
+    <main id="content">
+      <section class="hero shell" id="home" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Open-source CLI · English support</p>
+          <h1 id="hero-title">
+            Start with <em>decisions you can revisit.</em>
+          </h1>
+          <p class="hero-lead">
+            Describe scope, organization and capabilities. The CLI shows its
+            file plan before writing. Then you can edit the documentation with
+            your team or development agent.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#get-started"
+              >See the install command</a
+            >
+            <button
+              type="button"
+              class="button button-text"
+              data-doc-open="quickstart"
+            >
+              Read the guide
+            </button>
+          </div>
+          <div class="hero-meta" aria-label="Key characteristics">
+            <span>No stack chosen for you</span><span>Editable files</span
+            ><span>Node.js 24+</span>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Example interview and CLI plan">
+          <div class="visual-ribbon">
+            <span>INTERVIEW AND PLAN</span><span>ILLUSTRATIVE EXAMPLE</span>
+          </div>
+          <div class="visual-content">
+            <div class="sample-question">
+              <p class="sample-label">INTERVIEW QUESTION</p>
+              <p>What is the primary project type?</p>
+              <strong>Backend</strong>
+            </div>
+            <div class="sample-plan">
+              <p class="sample-label">GENERATION PLAN</p>
+              <ul>
+                <li><code>PROJECT.md</code><span>new</span></li>
+                <li><code>docs/BUSINESS_RULES.md</code><span>new</span></li>
+                <li><code>AGENTS.md</code><span>new</span></li>
+              </ul>
+            </div>
+          </div>
+          <p class="visual-footer">
+            Preview before writing. Existing files cause a conflict.
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="section section-ink"
+        id="how-it-works"
+        aria-labelledby="flow-title"
+      >
+        <div class="shell">
+          <div class="section-heading light">
+            <p class="eyebrow">THE PROCESS</p>
+            <h2 id="flow-title">
+              A few questions.<br /><em>A real starting point.</em>
+            </h2>
+            <p>
+              The first run prepares context. More detail comes later, when each
+              decision is needed.
+            </p>
+          </div>
+          <div class="flow-grid">
+            <article class="flow-step">
+              <span class="step-number">01</span>
+              <div class="step-line" aria-hidden="true"></div>
+              <h3>Describe the project</h3>
+              <p>
+                Provide its name, type, organization and capabilities. Questions
+                follow your previous answers.
+              </p>
+            </article>
+            <article class="flow-step">
+              <span class="step-number">02</span>
+              <div class="step-line" aria-hidden="true"></div>
+              <h3>Review the plan</h3>
+              <p>
+                See the answers and planned files before confirming the write.
+              </p>
+            </article>
+            <article class="flow-step">
+              <span class="step-number">03</span>
+              <div class="step-line" aria-hidden="true"></div>
+              <h3>Evolve with clarity</h3>
+              <p>
+                Edit the generated documents. Open decisions stay visible for
+                people and agents to revisit at the right time.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section section-paper"
+        id="capabilities"
+        aria-labelledby="capabilities-title"
+      >
+        <div class="shell split-section">
+          <div class="section-heading">
+            <p class="eyebrow">BUILT TO ADAPT</p>
+            <h2 id="capabilities-title">
+              The structure follows <em>your idea.</em>
+            </h2>
+            <p>
+              Start with a known type or describe your own. Capabilities and
+              decisions are recorded without assuming a framework.
+            </p>
+            <button type="button" class="text-link" data-doc-open="questions">
+              See all options
+            </button>
+          </div>
+          <div class="type-grid" aria-label="Supported project types">
+            <div class="type-card featured">
+              <span class="type-symbol" aria-hidden="true">{ }</span>
+              <h3>Backend</h3>
+              <p>APIs, jobs and services.</p>
+            </div>
+            <div class="type-card">
+              <span class="type-symbol" aria-hidden="true">▣</span>
+              <h3>Frontend</h3>
+              <p>Interfaces and web apps.</p>
+            </div>
+            <div class="type-card">
+              <span class="type-symbol" aria-hidden="true">▦</span>
+              <h3>Monorepo</h3>
+              <p>Units of different types.</p>
+            </div>
+            <div class="type-card">
+              <span class="type-symbol" aria-hidden="true">+</span>
+              <h3>Your type</h3>
+              <p>Describe what does not fit a category.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section section-sand"
+        id="get-started"
+        aria-labelledby="start-title"
+      >
+        <div class="shell start-grid">
+          <div class="section-heading">
+            <p class="eyebrow">INSTALL VIA NPM</p>
+            <h2 id="start-title">Run the CLI. <em>Create the files.</em></h2>
+            <p>
+              With Node.js 24 or later, enter the directory that will receive
+              the documentation. <code>npx</code> runs the npm package without a
+              global installation. The CLI writes in that directory; it does not
+              create another folder.
+            </p>
+            <div class="install-alternative">
+              <strong>Prefer a global installation?</strong
+              ><code>npm install --global project-spec-starter</code
+              ><span
+                >Then run
+                <code>project-spec-starter init --language en</code> in the
+                project directory.</span
+              >
+            </div>
+          </div>
+          <div
+            class="terminal"
+            role="region"
+            aria-label="Getting started command"
+          >
+            <div class="terminal-bar">
+              <div class="terminal-dots" aria-hidden="true">
+                <i></i><i></i><i></i>
+              </div>
+              <span>terminal</span
+              ><button
+                type="button"
+                class="copy-button"
+                data-copy="npx project-spec-starter init --language en"
+                aria-label="Copy command"
+              >
+                Copy
+              </button>
+            </div>
+            <div class="terminal-body">
+              <p class="terminal-note">
+                # Answer, review the plan and confirm generation
+              </p>
+              <pre><code><span>$</span> npx project-spec-starter init --language en</code></pre>
+            </div>
+            <div class="terminal-bottom">
+              <span aria-hidden="true">✓</span> Existing files are preserved.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="section section-paper"
+        id="documentation"
+        aria-labelledby="docs-title"
+      >
+        <div class="shell">
+          <div class="section-heading docs-heading">
+            <p class="eyebrow">DOCUMENTATION</p>
+            <h2 id="docs-title">Go deeper <em>when you need to.</em></h2>
+            <p>The flow is simple to start and open to adaptation.</p>
+          </div>
+          <div class="docs-grid">
+            <button type="button" class="doc-card" data-doc-open="quickstart">
+              <span class="doc-number">01 / GUIDE</span
+              ><span class="doc-title">Using the CLI</span>
+              <p>Interview, versioned JSON, commands, options and examples.</p>
+            </button>
+            <button
+              type="button"
+              class="doc-card"
+              data-doc-open="customization"
+            >
+              <span class="doc-number">02 / EXTENSION</span
+              ><span class="doc-title">Customization</span>
+              <p>
+                Local profiles, resource overrides and editable engineering
+                standards.
+              </p>
+            </button>
+            <button type="button" class="doc-card" data-doc-open="roadmap">
+              <span class="doc-number">03 / FUTURE</span
+              ><span class="doc-title">Roadmap</span>
+              <p>
+                Generators and optional agent integrations planned for future
+                milestones.
+              </p>
+            </button>
+          </div>
+          <div class="note-strip">
+            <p>
+              <strong>First time answering?</strong> Read the
+              <button
+                type="button"
+                class="inline-doc-link"
+                data-doc-open="questions"
+              >
+                question guide
+              </button>
+              before starting.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <a class="brand" href="#home"><span>project-spec-starter</span></a>
+        <p>
+          Documentation to begin. Freedom to evolve.<br />Created by
+          <a
+            href="https://github.com/hellzz13"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Hélio Palença Neto</a
+          >
+          ·
+          <a
+            href="https://hpndev.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Portfolio</a
+          >.
+        </p>
+        <div>
+          <a
+            href="https://www.npmjs.com/package/project-spec-starter"
+            target="_blank"
+            rel="noopener noreferrer"
+            >npm</a
+          ><a
+            href="https://github.com/hellzz13/project-spec-starter"
+            target="_blank"
+            rel="noopener noreferrer"
+            >GitHub</a
+          >
+        </div>
+      </div>
+    </footer>
+    <dialog class="docs-drawer" data-doc-dialog aria-labelledby="drawer-title">
+      <div class="drawer-shell">
+        <div class="drawer-handle" aria-hidden="true"></div>
+        <header class="drawer-header">
+          <h2 id="drawer-title">Documentation</h2>
+          <button type="button" data-doc-close aria-label="Close documentation">
+            Close
+          </button>
+        </header>
+        <nav class="drawer-nav" aria-label="Documentation sections">
+          <button type="button" data-doc-open="quickstart">Quick start</button>
+          <button type="button" data-doc-open="questions">Questions</button>
+          <button type="button" data-doc-open="files">Generated files</button>
+          <button type="button" data-doc-open="customization">
+            Customization
+          </button>
+          <button type="button" data-doc-open="roadmap">What's next</button>
+        </nav>
+        <div class="drawer-body">
+          <section data-doc-panel="quickstart">
+            <h3>Quick start</h3>
+            <p>
+              Run
+              <code>npx project-spec-starter init --language en</code> in the
+              destination directory. Review the answers and the complete file
+              plan before confirming the write.
+            </p>
+            <p>
+              Use <code>--dry-run</code> to preview without writing. For
+              automation, provide <code>--answers FILE --dry-run</code> or
+              <code>--answers FILE --yes</code>. The answers schema stays
+              language-neutral; <code>--language en</code> explicitly selects
+              English prompts and documents. Portuguese remains the default.
+            </p>
+          </section>
+          <section data-doc-panel="questions" hidden>
+            <h3>Interview questions</h3>
+            <p>
+              The interview asks only questions that apply to your previous
+              answers. A goal or unit path can remain pending when it is not yet
+              decided.
+            </p>
+            <h4>Project</h4>
+            <ul>
+              <li>
+                <strong>What is the project name?</strong> This name appears in
+                the documents; it need not match an npm package name.
+              </li>
+              <li>
+                <strong>How would you summarize the initial goal?</strong>
+                Describe the problem and expected outcome in one or two
+                sentences, or leave it pending.
+              </li>
+              <li>
+                <strong>How will the project be organized?</strong> Choose a
+                single application or a monorepo with multiple units.
+              </li>
+            </ul>
+            <h4>Monorepo units</h4>
+            <ul>
+              <li>
+                <strong>Which units belong to the monorepo?</strong> Add at
+                least one application or package to describe now; the CLI does
+                not create its directory.
+              </li>
+              <li>
+                <strong>What is the unit name?</strong> Use an identifying name
+                such as Web or API. <strong>What is the unit path?</strong> Use
+                a relative planned path such as <code>apps/api</code>; it may
+                remain pending.
+                <strong>What type of unit is this?</strong> Choose frontend,
+                backend, full stack, library, CLI, worker, infrastructure,
+                mobile or other.
+              </li>
+              <li>
+                <strong>How would you describe this other unit type?</strong>
+                This appears only for Other.
+                <strong>Which capabilities does this unit have?</strong> Choose
+                its functions or enter a custom capability.
+              </li>
+            </ul>
+            <h4>Whole project</h4>
+            <ul>
+              <li>
+                <strong>What is the primary project type?</strong> In a monorepo
+                this describes the whole.
+                <strong>How would you describe this other project type?</strong>
+                This appears only for Other.
+              </li>
+              <li>
+                <strong
+                  >Which capabilities does the project initially need?</strong
+                >
+                This does not install frameworks.
+                <strong>Will the project use development agents?</strong> If
+                yes, the profile includes <code>AGENTS.md</code> without
+                requiring a vendor.
+              </li>
+            </ul>
+            <h4>Runtime and standards</h4>
+            <ul>
+              <li>
+                <strong>Does the project use Node.js?</strong> This refers to
+                the generated project.
+                <strong>Which Node.js version should the project use?</strong>
+                If Node.js is selected, the profile suggests 24 and writes
+                <code>.nvmrc</code>.
+              </li>
+              <li>
+                <strong
+                  >Which engineering standards should guide the project?</strong
+                >
+                Use the editable recommended standard, provide your own, or skip
+                an initial standard.
+              </li>
+            </ul>
+          </section>
+          <section data-doc-panel="files" hidden>
+            <h3>Generated files</h3>
+            <p>
+              The default profile generates <code>PROJECT.md</code>, business
+              rules, delivery workflow, environments, contribution guidance and
+              a bootstrap checklist. Recommended engineering standards and agent
+              instructions appear when selected. Node.js projects receive
+              <code>.nvmrc</code>.
+            </p>
+            <p>
+              The plan reports conflicts before writing. Existing files are
+              never overwritten silently.
+            </p>
+          </section>
+          <section data-doc-panel="customization" hidden>
+            <h3>Customization</h3>
+            <p>
+              Use <code>--profile FILE</code> to select a local versioned
+              profile and <code>--overrides DIR</code> to replace resources
+              locally. Local overrides take precedence over the selected profile
+              and bundled resources. Edit generated documents after bootstrap;
+              they become the source of truth.
+            </p>
+          </section>
+          <section data-doc-panel="roadmap" hidden>
+            <h3>What exists and what comes next</h3>
+            <p>
+              Version 1.0.0 provides the document bootstrap: conditional
+              interview, versioned JSON answers, generation plan,
+              <code>--dry-run</code>, local profiles and safe writes. English
+              support is being prepared for a later release.
+            </p>
+            <p>
+              Code generators, component or service recipes and optional agent
+              integrations are planned for future milestones. Follow the
+              <a
+                href="https://github.com/hellzz13/project-spec-starter"
+                target="_blank"
+                rel="noopener noreferrer"
+                >repository</a
+              >
+              for decisions and contributions.
+            </p>
+          </section>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>

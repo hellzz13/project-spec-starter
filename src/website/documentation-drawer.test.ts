@@ -28,7 +28,7 @@ function createElement(attributes: Record<string, string> = {}): MockElement {
   };
 }
 
-function initializeWebsiteScript() {
+function initializeWebsiteScript(language = "pt-BR") {
   const opener = createElement({ "data-doc-open": "questions" });
   const closer = createElement();
   const copy = createElement({
@@ -49,6 +49,7 @@ function initializeWebsiteScript() {
     "[data-copy]": [copy],
   };
   const document = {
+    documentElement: { lang: language },
     querySelector: vi.fn(() => dialog),
     querySelectorAll: vi.fn((selector: string) => elements[selector] ?? []),
   };
@@ -76,6 +77,79 @@ function initializeWebsiteScript() {
 }
 
 describe("documentation drawer", () => {
+  it.each([
+    {
+      language: "pt-BR",
+      page: "../../website/index.html",
+      questions: "../../profiles/default/questions/project.json",
+    },
+    {
+      language: "en",
+      page: "../../website/en/index.html",
+      questions: "../../profiles/en/questions/project.json",
+    },
+  ])(
+    "keeps the $language hero example aligned with the actual interview",
+    ({ page, questions }) => {
+      const website = readFileSync(new URL(page, import.meta.url), "utf8");
+      const module = parseQuestionModule(
+        JSON.parse(
+          readFileSync(new URL(questions, import.meta.url), "utf8"),
+        ) as unknown,
+      );
+      const isProjectNatureQuestion = (question: { id: string }) =>
+        question.id === "project-nature";
+      const projectNature = module.questions.find(isProjectNatureQuestion);
+      expect(projectNature).toBeDefined();
+      expect(website).toContain(projectNature?.prompt);
+      expect(website).toContain("docs/BUSINESS_RULES.md");
+      expect(website).not.toMatch(/1 (de|of) 4/iu);
+    },
+  );
+  it("documents every English interview prompt and offers an accessible language switch", () => {
+    const website = readFileSync(
+      new URL("../../website/en/index.html", import.meta.url),
+      "utf8",
+    );
+    const visibleText = website.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    const moduleNames = ["project", "runtime", "engineering"];
+    const missingPrompts: string[] = [];
+    for (const moduleName of moduleNames) {
+      const path = new URL(
+        `../../profiles/en/questions/${moduleName}.json`,
+        import.meta.url,
+      );
+      const module = parseQuestionModule(
+        JSON.parse(readFileSync(path, "utf8")) as unknown,
+      );
+      const questions = module.questions.flatMap((question) =>
+        question.type === QuestionTypes.REPEATABLE_GROUP
+          ? [question, ...question.questions]
+          : [question],
+      );
+      for (const question of questions) {
+        if (!visibleText.includes(question.prompt))
+          missingPrompts.push(question.prompt);
+      }
+    }
+    expect(missingPrompts).toEqual([]);
+    expect(website).toContain('lang="en"');
+    expect(website).toContain('hreflang="pt-BR"');
+    expect(website).toContain('href="../index.html"');
+    const portugueseWebsite = readFileSync(
+      new URL("../../website/index.html", import.meta.url),
+      "utf8",
+    );
+    expect(portugueseWebsite).toContain('href="./en/index.html"');
+  });
+
+  it("uses English clipboard feedback on the English page", async () => {
+    const ui = initializeWebsiteScript("en");
+    const copyListener = ui.copy.addEventListener.mock.calls[0]?.[1];
+    await copyListener?.();
+    expect(ui.copy.textContent).toBe("Copied!");
+  });
+
   it("covers every question from the default profile", () => {
     const website = readFileSync(
       new URL("../../website/index.html", import.meta.url),

@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "id": "en",
+  "version": 1,
+  "defaults": {
+    "engineeringStandard": "recommended",
+    "runtime": {
+      "node": {
+        "appliesWhen": "runtime.node.enabled",
+        "version": "24",
+        "versionFile": ".nvmrc"
+      }
+    }
+  },
+  "customizable": [
+    "engineeringStandard",
+    "documents.project.template",
+    "documents.node-version-file.template",
+    "questionModules",
+    "runtime.node.version",
+    "runtime.node.versionFile"
+  ],
+  "questionModules": [
+    "profiles/en/questions/project.json",
+    "profiles/en/questions/runtime.json",
+    "profiles/en/questions/engineering.json"
+  ],
+  "documents": [
+    {
+      "id": "project",
+      "output": "PROJECT.md",
+      "template": "templates/project/en/PROJECT_TEMPLATE.md"
+    },
+    {
+      "id": "engineering",
+      "output": "docs/ENGINEERING.md",
+      "template": "templates/project/en/ENGINEERING_TEMPLATE.md",
+      "condition": {
+        "operator": "equals",
+        "path": "engineeringStandard",
+        "value": "recommended"
+      }
+    },
+    {
+      "id": "business-rules",
+      "output": "docs/BUSINESS_RULES.md",
+      "template": "templates/project/en/BUSINESS_RULES_TEMPLATE.md"
+    },
+    {
+      "id": "gitflow",
+      "output": "docs/GITFLOW.md",
+      "template": "templates/project/en/GITFLOW_TEMPLATE.md"
+    },
+    {
+      "id": "environments",
+      "output": "docs/ENVIRONMENTS.md",
+      "template": "templates/project/en/ENVIRONMENTS_TEMPLATE.md"
+    },
+    {
+      "id": "agents",
+      "output": "AGENTS.md",
+      "template": "templates/project/en/AGENTS_TEMPLATE.md",
+      "condition": {
+        "operator": "equals",
+        "path": "project.agentSupport",
+        "value": true
+      }
+    },
+    {
+      "id": "contributing",
+      "output": "CONTRIBUTING.md",
+      "template": "templates/project/en/CONTRIBUTING_TEMPLATE.md"
+    },
+    {
+      "id": "bootstrap-checklist",
+      "output": "docs/BOOTSTRAP_CHECKLIST.md",
+      "template": "templates/project/en/BOOTSTRAP_CHECKLIST.md"
+    },
+    {
+      "id": "node-version-file",
+      "output": ".nvmrc",
+      "template": "templates/project/NVMRC_TEMPLATE",
+      "condition": {
+        "operator": "equals",
+        "path": "runtime.node.enabled",
+        "value": true
+      }
+    }
+  ],
+  "engineeringStandards": {
+    "recommended": {
+      "template": "templates/project/en/ENGINEERING_TEMPLATE.md",
+      "description": "Editable, stack-neutral engineering guidance"
+    },
+    "custom": {
+      "description": "Standards supplied by the user"
+    }
+  },
+  "language": "en"
+}

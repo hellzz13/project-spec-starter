@@ -11,6 +11,8 @@
     <title>project-spec-starter — Comece com clareza</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="alternate" hreflang="pt-BR" href="./index.html" />
+    <link rel="alternate" hreflang="en" href="./en/index.html" />
     <script src="./script.js" defer></script>
   </head>
   <body>
@@ -33,11 +35,19 @@
           <button type="button" data-doc-open="quickstart">Documentação</button>
         </nav>
         <a
+          class="language-link"
+          href="./en/index.html"
+          lang="en"
+          hreflang="en"
+          aria-label="Switch to English"
+          >EN</a
+        >
+        <a
           class="header-link"
           href="https://github.com/hellzz13/project-spec-starter"
           target="_blank"
           rel="noopener noreferrer"
-          >Ver no GitHub <span aria-hidden="true">↗</span></a
+          >Ver no GitHub</a
         >
       </div>
     </header>
@@ -45,28 +55,25 @@
     <main id="conteudo">
       <section class="hero shell" id="inicio" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow">
-            <span class="status-dot" aria-hidden="true"></span> CLI open source
-            · v1.0.0
-          </p>
+          <p class="eyebrow">CLI open source · v1.0.0</p>
           <h1 id="hero-title">
-            Um começo claro para <em>qualquer projeto.</em>
+            Seu projeto começa com <em>decisões registradas.</em>
           </h1>
           <p class="hero-lead">
-            Execute a CLI pelo npm com <code>npx</code>, responda às perguntas
-            essenciais e gere os documentos no diretório do seu projeto. Você e
-            seu agente podem evoluí-los depois.
+            Responda sobre escopo, organização e capacidades. Antes de escrever,
+            a CLI mostra o plano de arquivos. Depois, você pode editar a
+            documentação com sua equipe ou seu agente.
           </p>
           <div class="hero-actions">
             <a class="button button-primary" href="#comecar"
-              >Instalação rápida via npm <span aria-hidden="true">↗</span></a
+              >Ver comando de instalação</a
             >
             <button
               type="button"
               class="button button-text"
               data-doc-open="quickstart"
             >
-              Documentação completa<span aria-hidden="true">→</span>
+              Ler o guia
             </button>
           </div>
           <div class="hero-meta" aria-label="Características principais">
@@ -74,52 +81,31 @@
             ><span>Arquivos editáveis</span><span>Node.js 24+</span>
           </div>
         </div>
-        <div class="hero-visual" aria-label="Fluxo de exemplo da CLI">
+        <div
+          class="hero-visual"
+          aria-label="Exemplo da entrevista e do plano da CLI"
+        >
           <div class="visual-ribbon">
-            <span>01 / DA IDEIA AO PLANO</span><span>SPEC FIRST</span>
+            <span>ENTREVISTA E PLANO</span><span>EXEMPLO ILUSTRATIVO</span>
           </div>
           <div class="visual-content">
-            <div class="prompt-card">
-              <div class="prompt-top">
-                <span class="prompt-icon" aria-hidden="true">✳</span
-                ><span>project-spec-starter</span
-                ><span class="prompt-step">1 de 4</span>
-              </div>
-              <p>Que tipo de projeto você está criando?</p>
-              <div class="prompt-choice">
-                <span aria-hidden="true">◉</span> Backend
-              </div>
-              <div class="prompt-choice muted">
-                <span aria-hidden="true">○</span> Frontend
-              </div>
-              <div class="prompt-choice muted">
-                <span aria-hidden="true">○</span> Monorepo
-              </div>
-              <div class="prompt-choice muted">
-                <span aria-hidden="true">○</span> Outro tipo
-              </div>
+            <div class="sample-question">
+              <p class="sample-label">PERGUNTA DA ENTREVISTA</p>
+              <p>Qual é a natureza principal do projeto?</p>
+              <strong>Backend</strong>
             </div>
-            <div class="visual-arrow" aria-hidden="true">↘</div>
-            <div class="output-card">
-              <span class="output-label">PLANO DE GERAÇÃO</span>
-              <div>
-                <span class="file-icon" aria-hidden="true">↳</span> PROJECT.md
-                <span class="file-state">novo</span>
-              </div>
-              <div>
-                <span class="file-icon" aria-hidden="true">↳</span>
-                BUSINESS_RULES.md <span class="file-state">novo</span>
-              </div>
-              <div>
-                <span class="file-icon" aria-hidden="true">↳</span> AGENTS.md
-                <span class="file-state">novo</span>
-              </div>
+            <div class="sample-plan">
+              <p class="sample-label">PLANO DE GERAÇÃO</p>
+              <ul>
+                <li><code>PROJECT.md</code><span>novo</span></li>
+                <li><code>docs/BUSINESS_RULES.md</code><span>novo</span></li>
+                <li><code>AGENTS.md</code><span>novo</span></li>
+              </ul>
             </div>
           </div>
-          <div class="visual-footer">
-            <span>Você decide. A CLI documenta.</span
-            ><span aria-hidden="true">↗</span>
-          </div>
+          <p class="visual-footer">
+            Prévia antes da escrita. Arquivos existentes geram conflito.
+          </p>
         </div>
       </section>
 
@@ -187,7 +173,7 @@
               decisões são registradas sem presumir um framework.
             </p>
             <button type="button" class="text-link" data-doc-open="questions">
-              Ver todas as opções <span aria-hidden="true">↗</span>
+              Ver todas as opções
             </button>
           </div>
           <div class="type-grid" aria-label="Tipos de projeto suportados">
@@ -207,7 +193,7 @@
               <p>Unidades de tipos diferentes.</p>
             </div>
             <div class="type-card">
-              <span class="type-symbol" aria-hidden="true">✳</span>
+              <span class="type-symbol" aria-hidden="true">+</span>
               <h3>Seu tipo</h3>
               <p>Descreva o que não cabe em uma categoria.</p>
             </div>
@@ -282,9 +268,7 @@
           <div class="docs-grid">
             <button type="button" class="doc-card" data-doc-open="quickstart">
               <span class="doc-number">01 / GUIA</span>
-              <span class="doc-title"
-                >Uso da CLI <span aria-hidden="true">↗</span></span
-              >
+              <span class="doc-title">Uso da CLI</span>
               <p>
                 Entrevista, JSON versionado, comandos, opções e exemplos
                 completos.
@@ -296,9 +280,7 @@
               data-doc-open="customization"
             >
               <span class="doc-number">02 / EXTENSÃO</span>
-              <span class="doc-title"
-                >Personalização <span aria-hidden="true">↗</span></span
-              >
+              <span class="doc-title">Personalização</span>
               <p>
                 Perfis locais, sobrescritas de recursos e padrão de engenharia
                 editável.
@@ -306,9 +288,7 @@
             </button>
             <button type="button" class="doc-card" data-doc-open="roadmap">
               <span class="doc-number">03 / FUTURO</span>
-              <span class="doc-title"
-                >Roadmap <span aria-hidden="true">↗</span></span
-              >
+              <span class="doc-title">Roadmap</span>
               <p>
                 Geradores e integrações opcionais com agentes planejados para
                 próximos marcos.
@@ -316,7 +296,6 @@
             </button>
           </div>
           <div class="note-strip">
-            <span class="note-star" aria-hidden="true">✳</span>
             <p>
               <strong>Primeira vez respondendo?</strong> Veja o
               <button
@@ -349,6 +328,13 @@
             target="_blank"
             rel="noopener noreferrer"
             >Hélio Palença Neto</a
+          >
+          ·
+          <a
+            href="https://hpndev.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Portfólio</a
           >.
         </p>
         <div>
@@ -356,12 +342,12 @@
             href="https://www.npmjs.com/package/project-spec-starter"
             target="_blank"
             rel="noopener noreferrer"
-            >npm ↗</a
+            >npm</a
           ><a
             href="https://github.com/hellzz13/project-spec-starter"
             target="_blank"
             rel="noopener noreferrer"
-            >GitHub ↗</a
+            >GitHub</a
           >
         </div>
       </div>
@@ -667,7 +653,7 @@
                 href="https://github.com/hellzz13/project-spec-starter"
                 target="_blank"
                 rel="noopener noreferrer"
-                >repositório no GitHub ↗</a
+                >repositório no GitHub</a
               >.
             </p>
           </article>

@@ -3,10 +3,12 @@ import { basename, dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
 import type { ProfileResourceReader } from "../../ports/profile-resource-reader.ts";
+import { Languages, type Language } from "../../domain/language.ts";
 import { FileSystemProfileResourceReader } from "./file-system-profile-resource-reader.ts";
 import { LayeredProfileResourceReader } from "./layered-profile-resource-reader.ts";
 
 const DEFAULT_MANIFEST_PATH = "profiles/default/profile.json";
+const ENGLISH_MANIFEST_PATH = "profiles/en/profile.json";
 
 export interface ProfileResourceSelection {
   readonly manifestPath: string;
@@ -17,8 +19,9 @@ export async function createProfileResourceSelection(options: {
   readonly packageRootUrl: URL;
   readonly profilePath: string | undefined;
   readonly overridesPath: string | undefined;
+  readonly language?: Language;
 }): Promise<ProfileResourceSelection> {
-  const { packageRootUrl, profilePath, overridesPath } = options;
+  const { packageRootUrl, profilePath, overridesPath, language } = options;
   const readers: ProfileResourceReader[] = [];
 
   if (overridesPath !== undefined) {
@@ -28,7 +31,9 @@ export async function createProfileResourceSelection(options: {
 
     if (rootIsNotDirectory) {
       throw new Error(
-        `O caminho de sobrescritas não é uma pasta: ${overridesPath}`,
+        language === Languages.ENGLISH
+          ? `The overrides path is not a directory: ${overridesPath}`
+          : `O caminho de sobrescritas não é uma pasta: ${overridesPath}`,
       );
     }
 
@@ -37,7 +42,10 @@ export async function createProfileResourceSelection(options: {
     );
   }
 
-  let manifestPath = DEFAULT_MANIFEST_PATH;
+  const useEnglishProfile = language === Languages.ENGLISH;
+  let manifestPath = useEnglishProfile
+    ? ENGLISH_MANIFEST_PATH
+    : DEFAULT_MANIFEST_PATH;
 
   if (profilePath !== undefined) {
     const absoluteProfilePath = resolve(profilePath);
@@ -45,7 +53,11 @@ export async function createProfileResourceSelection(options: {
     const profileIsNotFile = !profileStat.isFile();
 
     if (profileIsNotFile) {
-      throw new Error(`O perfil não é um arquivo: ${profilePath}`);
+      throw new Error(
+        language === Languages.ENGLISH
+          ? `The profile path is not a file: ${profilePath}`
+          : `O perfil não é um arquivo: ${profilePath}`,
+      );
     }
 
     const profileRoot = dirname(absoluteProfilePath);

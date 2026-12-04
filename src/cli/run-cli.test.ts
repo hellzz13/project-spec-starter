@@ -43,6 +43,31 @@ describe("runCli", () => {
     summary: { total: 1, available: 1, conflict: 0 },
   } as const;
 
+  it("uses English for an explicitly selected generation", async () => {
+    const output = createOutput();
+    const initialize = vi.fn().mockResolvedValue({ plan, specification });
+    await expect(
+      runCli(
+        ["init", "--language", "en", "--answers", "answers.json", "--dry-run"],
+        {
+          initialize,
+          output,
+          version: "0",
+        },
+      ),
+    ).resolves.toBe(0);
+
+    expect(initialize).toHaveBeenCalledWith({
+      answersPath: "answers.json",
+      profilePath: undefined,
+      overridesPath: undefined,
+      language: "en",
+    });
+    expect(output.log).toHaveBeenCalledWith(
+      "\nGeneration plan (no files have been written):",
+    );
+  });
+
   it("writes the reviewed plan only after confirmation", async () => {
     const output = createOutput();
     const confirmGeneration = vi.fn().mockResolvedValue(true);
@@ -56,7 +81,7 @@ describe("runCli", () => {
         version: "0",
       }),
     ).resolves.toBe(0);
-    expect(confirmGeneration).toHaveBeenCalledWith(plan);
+    expect(confirmGeneration).toHaveBeenCalledWith(plan, "pt-BR");
     expect(writeGeneration).toHaveBeenCalledWith(plan);
     expect(output.log).toHaveBeenCalledWith(
       "Geração concluída: 1 documentos criados.",
@@ -139,6 +164,7 @@ describe("runCli", () => {
       answersPath: "answers.json",
       profilePath: undefined,
       overridesPath: undefined,
+      language: "pt-BR",
     });
     expect(confirmGeneration).not.toHaveBeenCalled();
     expect(writeGeneration).toHaveBeenCalledWith(plan);
@@ -164,6 +190,7 @@ describe("runCli", () => {
       answersPath: "answers.json",
       profilePath: undefined,
       overridesPath: undefined,
+      language: "pt-BR",
     });
     expect(confirmGeneration).not.toHaveBeenCalled();
     expect(writeGeneration).not.toHaveBeenCalled();
@@ -193,6 +220,7 @@ describe("runCli", () => {
       answersPath: "answers.json",
       profilePath: "custom/profile.json",
       overridesPath: "local-profile",
+      language: "pt-BR",
     });
   });
 

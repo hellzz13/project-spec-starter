@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "engineering",
+  "version": 1,
+  "questions": [
+    {
+      "type": "select",
+      "id": "engineering-standard",
+      "target": "engineeringStandard",
+      "prompt": "Which engineering standards should guide the project?",
+      "required": true,
+      "options": [
+        {
+          "value": "recommended",
+          "label": "Recommended, editable standards"
+        },
+        {
+          "value": "custom",
+          "label": "User-provided standards"
+        },
+        {
+          "value": "disabled",
+          "label": "Do not generate initial standards"
+        }
+      ]
+    }
+  ]
+}

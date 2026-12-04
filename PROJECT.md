@@ -88,6 +88,9 @@ npx project-spec-starter init
 - `RF-013` — Oferecer um padrão de engenharia recomendado e editável.
 - `RF-014` — Gerar `.nvmrc` quando Node.js for escolhido, usando a versão
   confirmada no setup.
+- `RF-015` — Permitir selecionar explicitamente português ou inglês para a
+  entrevista, as mensagens da CLI e os documentos gerados, preservando português
+  como padrão para respostas anteriores.
 
 ## Requisitos não funcionais
 
