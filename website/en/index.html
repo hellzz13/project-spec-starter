@@ -45,33 +45,32 @@
           href="https://github.com/hellzz13/project-spec-starter"
           target="_blank"
           rel="noopener noreferrer"
-          >View on GitHub ↗</a
+          >View on GitHub</a
         >
       </div>
     </header>
     <main id="content">
       <section class="hero shell" id="home" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow">
-            <span class="status-dot" aria-hidden="true"></span> Open-source CLI
-            · English support
-          </p>
-          <h1 id="hero-title">A clear start for <em>any project.</em></h1>
+          <p class="eyebrow">Open-source CLI · English support</p>
+          <h1 id="hero-title">
+            Start with <em>decisions you can revisit.</em>
+          </h1>
           <p class="hero-lead">
-            Run the CLI with <code>npx</code>, answer the essential questions
-            and generate documents in your project directory. You and your agent
-            can refine them as the project evolves.
+            Describe scope, organization and capabilities. The CLI shows its
+            file plan before writing. Then you can edit the documentation with
+            your team or development agent.
           </p>
           <div class="hero-actions">
             <a class="button button-primary" href="#get-started"
-              >Quick start with npm <span aria-hidden="true">↗</span></a
+              >See the install command</a
             >
             <button
               type="button"
               class="button button-text"
               data-doc-open="quickstart"
             >
-              Full documentation <span aria-hidden="true">→</span>
+              Read the guide
             </button>
           </div>
           <div class="hero-meta" aria-label="Key characteristics">
@@ -79,52 +78,28 @@
             ><span>Node.js 24+</span>
           </div>
         </div>
-        <div class="hero-visual" aria-label="Example CLI flow">
+        <div class="hero-visual" aria-label="Example interview and CLI plan">
           <div class="visual-ribbon">
-            <span>01 / FROM IDEA TO PLAN</span><span>SPEC FIRST</span>
+            <span>INTERVIEW AND PLAN</span><span>ILLUSTRATIVE EXAMPLE</span>
           </div>
           <div class="visual-content">
-            <div class="prompt-card">
-              <div class="prompt-top">
-                <span class="prompt-icon" aria-hidden="true">✳</span
-                ><span>project-spec-starter</span
-                ><span class="prompt-step">1 of 4</span>
-              </div>
-              <p>What type of project are you creating?</p>
-              <div class="prompt-choice">
-                <span aria-hidden="true">◉</span> Backend
-              </div>
-              <div class="prompt-choice muted">
-                <span aria-hidden="true">○</span> Frontend
-              </div>
-              <div class="prompt-choice muted">
-                <span aria-hidden="true">○</span> Monorepo
-              </div>
-              <div class="prompt-choice muted">
-                <span aria-hidden="true">○</span> Other type
-              </div>
+            <div class="sample-question">
+              <p class="sample-label">INTERVIEW QUESTION</p>
+              <p>What is the primary project type?</p>
+              <strong>Backend</strong>
             </div>
-            <div class="visual-arrow" aria-hidden="true">↘</div>
-            <div class="output-card">
-              <span class="output-label">GENERATION PLAN</span>
-              <div>
-                <span class="file-icon" aria-hidden="true">↳</span> PROJECT.md
-                <span class="file-state">new</span>
-              </div>
-              <div>
-                <span class="file-icon" aria-hidden="true">↳</span>
-                BUSINESS_RULES.md <span class="file-state">new</span>
-              </div>
-              <div>
-                <span class="file-icon" aria-hidden="true">↳</span> AGENTS.md
-                <span class="file-state">new</span>
-              </div>
+            <div class="sample-plan">
+              <p class="sample-label">GENERATION PLAN</p>
+              <ul>
+                <li><code>PROJECT.md</code><span>new</span></li>
+                <li><code>docs/BUSINESS_RULES.md</code><span>new</span></li>
+                <li><code>AGENTS.md</code><span>new</span></li>
+              </ul>
             </div>
           </div>
-          <div class="visual-footer">
-            <span>You decide. The CLI documents.</span
-            ><span aria-hidden="true">↗</span>
-          </div>
+          <p class="visual-footer">
+            Preview before writing. Existing files cause a conflict.
+          </p>
         </div>
       </section>
 
@@ -191,7 +166,7 @@
               decisions are recorded without assuming a framework.
             </p>
             <button type="button" class="text-link" data-doc-open="questions">
-              See all options <span aria-hidden="true">↗</span>
+              See all options
             </button>
           </div>
           <div class="type-grid" aria-label="Supported project types">
@@ -211,7 +186,7 @@
               <p>Units of different types.</p>
             </div>
             <div class="type-card">
-              <span class="type-symbol" aria-hidden="true">✳</span>
+              <span class="type-symbol" aria-hidden="true">+</span>
               <h3>Your type</h3>
               <p>Describe what does not fit a category.</p>
             </div>
@@ -290,9 +265,7 @@
           <div class="docs-grid">
             <button type="button" class="doc-card" data-doc-open="quickstart">
               <span class="doc-number">01 / GUIDE</span
-              ><span class="doc-title"
-                >Using the CLI <span aria-hidden="true">↗</span></span
-              >
+              ><span class="doc-title">Using the CLI</span>
               <p>Interview, versioned JSON, commands, options and examples.</p>
             </button>
             <button
@@ -301,9 +274,7 @@
               data-doc-open="customization"
             >
               <span class="doc-number">02 / EXTENSION</span
-              ><span class="doc-title"
-                >Customization <span aria-hidden="true">↗</span></span
-              >
+              ><span class="doc-title">Customization</span>
               <p>
                 Local profiles, resource overrides and editable engineering
                 standards.
@@ -311,9 +282,7 @@
             </button>
             <button type="button" class="doc-card" data-doc-open="roadmap">
               <span class="doc-number">03 / FUTURE</span
-              ><span class="doc-title"
-                >Roadmap <span aria-hidden="true">↗</span></span
-              >
+              ><span class="doc-title">Roadmap</span>
               <p>
                 Generators and optional agent integrations planned for future
                 milestones.
@@ -321,7 +290,6 @@
             </button>
           </div>
           <div class="note-strip">
-            <span class="note-star" aria-hidden="true">✳</span>
             <p>
               <strong>First time answering?</strong> Read the
               <button
@@ -361,12 +329,12 @@
             href="https://www.npmjs.com/package/project-spec-starter"
             target="_blank"
             rel="noopener noreferrer"
-            >npm ↗</a
+            >npm</a
           ><a
             href="https://github.com/hellzz13/project-spec-starter"
             target="_blank"
             rel="noopener noreferrer"
-            >GitHub ↗</a
+            >GitHub</a
           >
         </div>
       </div>

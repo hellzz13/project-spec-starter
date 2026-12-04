@@ -77,6 +77,35 @@ function initializeWebsiteScript(language = "pt-BR") {
 }
 
 describe("documentation drawer", () => {
+  it.each([
+    {
+      language: "pt-BR",
+      page: "../../website/index.html",
+      questions: "../../profiles/default/questions/project.json",
+    },
+    {
+      language: "en",
+      page: "../../website/en/index.html",
+      questions: "../../profiles/en/questions/project.json",
+    },
+  ])(
+    "keeps the $language hero example aligned with the actual interview",
+    ({ page, questions }) => {
+      const website = readFileSync(new URL(page, import.meta.url), "utf8");
+      const module = parseQuestionModule(
+        JSON.parse(
+          readFileSync(new URL(questions, import.meta.url), "utf8"),
+        ) as unknown,
+      );
+      const isProjectNatureQuestion = (question: { id: string }) =>
+        question.id === "project-nature";
+      const projectNature = module.questions.find(isProjectNatureQuestion);
+      expect(projectNature).toBeDefined();
+      expect(website).toContain(projectNature?.prompt);
+      expect(website).toContain("docs/BUSINESS_RULES.md");
+      expect(website).not.toMatch(/1 (de|of) 4/iu);
+    },
+  );
   it("documents every English interview prompt and offers an accessible language switch", () => {
     const website = readFileSync(
       new URL("../../website/en/index.html", import.meta.url),
